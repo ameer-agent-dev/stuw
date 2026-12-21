@@ -6,7 +6,7 @@ MCP clients and reverse proxies often time out around 60–125 seconds when an n
 
 ## Install
 
-Requires Node.js >= 20.0.0.
+Requires Node.js >= 22.0.0.
 
 ```bash
 git clone https://github.com/ameer-agent-dev/stuw.git

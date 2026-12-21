@@ -4,7 +4,7 @@ Thanks for helping keep async n8n MCP webhooks idempotent.
 
 ## Local Setup
 
-Requires Node.js >= 20.0.0.
+Requires Node.js >= 22.0.0.
 
 ```bash
 npm ci
