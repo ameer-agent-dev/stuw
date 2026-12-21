@@ -1,3 +1,5 @@
+![stuw](docs/banner.png)
+
 # stuw
 
 Lightweight async queue and idempotency sidecar for slow n8n MCP webhooks so 125s timeouts never double-run jobs.
@@ -38,7 +40,21 @@ export STUW_CALLBACK_SECRET="replace-with-a-random-32-byte-secret"
 node dist/cli.js serve --config stuw.example.yaml
 ```
 
-## How It Works
+## How it works
+
+```mermaid
+flowchart LR
+  C["MCP Client"] -->|"POST /mcp"| S["stuw Sidecar"]
+  S --> DB["SQLite WAL Atomic Claim"]
+  DB -->|"same key: cached job_id"| C
+  DB -->|"payload mismatch: -32009"| C
+  DB -->|"new key: ACCEPTED (under 50ms)"| C
+  DB -->|"dispatch once (async)"| N8N["n8n Webhook"]
+  N8N -->|"POST /internal/callback/:jobId (HMAC-SHA256)"| CB["Callback Handler"]
+  CB -->|"up to 16 KB"| INL["Inline Result (SQLite)"]
+  CB -->|"over 16 KB"| ART["artifactDir Offload (SHA-256)"]
+  DB -->|"lease expired"| RP["Lease Reaper (UNKNOWN_TIMEOUT)"]
+```
 
 1. An MCP client calls `POST /mcp` (`tools/call`) for a configured tool.
 2. `stuw` derives `idempotency_key` in order: `params._meta.operation_id` -> `params.arguments.idempotency_key` -> `X-Idempotency-Key` header -> deterministic `sha256(toolName + ":" + canonicalJson(arguments))`.
