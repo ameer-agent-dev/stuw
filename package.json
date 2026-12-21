@@ -1,0 +1,44 @@
+{
+  "name": "stuw",
+  "version": "0.1.0",
+  "description": "Lightweight async queue and idempotency sidecar for slow n8n MCP webhooks so 125s timeouts never double-run jobs.",
+  "type": "module",
+  "bin": {
+    "stuw": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "Apache-2.0",
+  "author": "Ameer <https://github.com/ameer-agent-dev>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ameer-agent-dev/stuw.git"
+  },
+  "homepage": "https://github.com/ameer-agent-dev/stuw#readme",
+  "bugs": {
+    "url": "https://github.com/ameer-agent-dev/stuw/issues"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "build": "node -e \"import('node:fs').then(f=>f.rmSync('dist',{recursive:true,force:true}))\" && tsc -p tsconfig.json && node -e \"import('node:fs').then(f=>f.chmodSync('dist/cli.js',0o755))\"",
+    "build:test": "node -e \"import('node:fs').then(f=>f.rmSync('.test-dist',{recursive:true,force:true}))\" && tsc -p tsconfig.test.json",
+    "test": "npm run build:test && node --test .test-dist/test/*.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "commander": "^13.1.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

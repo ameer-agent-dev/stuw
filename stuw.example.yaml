@@ -1,0 +1,29 @@
+host: "127.0.0.1"
+port: 8787
+dbPath: "./data/stuw.sqlite"
+artifactDir: "./data/artifacts"
+callbackBaseUrl: "http://stuw:8787"
+callbackSecretEnv: "STUW_CALLBACK_SECRET"
+maxBodyBytes: 1048576
+inlineLimitBytes: 16384
+leaseTtlMs: 300000
+jobTtlMs: 86400000
+reaperIntervalMs: 15000
+syncWaitMs: 0
+tools:
+  - name: "generate_client_report"
+    description: "Run a slow n8n report generation workflow and return a job handle."
+    webhookUrl: "http://n8n:5678/webhook/generate-client-report"
+    syncWaitMs: 0
+    hashIgnoreFields:
+      - "requestTimestamp"
+    inputSchema:
+      type: "object"
+      properties:
+        accountId:
+          type: "string"
+        period:
+          type: "string"
+      required:
+        - "accountId"
+        - "period"

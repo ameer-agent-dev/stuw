@@ -1,0 +1,17 @@
+services:
+  stuw:
+    build: .
+    environment:
+      STUW_CALLBACK_SECRET: ${STUW_CALLBACK_SECRET:?Set STUW_CALLBACK_SECRET}
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - ./stuw.example.yaml:/etc/stuw/stuw.yaml:ro
+      - stuw_data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+volumes:
+  stuw_data:
